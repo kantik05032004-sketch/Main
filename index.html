@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
+<title>XeDe — сайты для фотографов и брендов</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  color-scheme:only light;
+  --bg:#f5f5f7;
+  --card:#ffffff;
+  --ink:#1d1d1f;
+  --gray:#6e6e73;
+  --line:rgba(0,0,0,.08);
+  --blue:#0071e3;
+  --blue-hi:#0077ed;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --pad:clamp(20px,5vw,64px);
+  --r:24px;
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{
+  background:var(--bg);
+  background-image:linear-gradient(#f5f5f7,#f5f5f7);
+  background-attachment:fixed;
+  color:var(--ink);
+}
+body{
+  font-family:var(--font);
+  font-weight:400;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--pad)}
+
+/* ── навбар ── */
+.nav{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  background:rgba(245,245,247,.72);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{
+  max-width:1080px;margin:0 auto;
+  padding:0 var(--pad);
+  height:52px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  font-size:17px;font-weight:600;letter-spacing:-.02em;
+  color:var(--ink);text-decoration:none;
+}
+.nav a.tg-mini{
+  font-size:14px;font-weight:500;color:var(--blue);text-decoration:none;
+  transition:opacity .3s var(--ease);
+}
+.nav a.tg-mini:hover{opacity:.7}
+
+/* ── hero ── */
+.hero{
+  padding:calc(var(--safe-t) + clamp(72px,12vw,140px)) 0 clamp(64px,10vw,110px);
+  text-align:center;
+}
+.hero h1{
+  font-size:clamp(40px,8vw,84px);
+  font-weight:700;
+  letter-spacing:-.035em;
+  line-height:1.04;
+  margin:0 auto clamp(18px,3vw,26px);
+  max-width:15ch;
+}
+.hero .sub{
+  font-size:clamp(17px,2.4vw,23px);
+  font-weight:400;
+  color:var(--gray);
+  letter-spacing:-.01em;
+  max-width:36ch;
+  margin:0 auto clamp(28px,4.5vw,40px);
+}
+.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.pill{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:48px;padding:0 26px;border-radius:100px;
+  font-size:16px;font-weight:500;letter-spacing:-.01em;
+  text-decoration:none;
+  transition:transform .35s var(--ease),background .35s var(--ease),box-shadow .35s var(--ease);
+}
+.pill.solid{background:var(--blue);color:#fff}
+.pill.solid:hover{background:var(--blue-hi);transform:scale(1.03)}
+
+/* ── секции ── */
+.sec{padding:clamp(56px,9vw,100px) 0}
+.sec-head{
+  font-size:clamp(28px,5vw,48px);
+  font-weight:700;letter-spacing:-.03em;line-height:1.1;
+  margin-bottom:clamp(28px,5vw,48px);
+}
+.sec-head span{color:var(--gray)}
+
+/* ── работы ── */
+.works{display:grid;gap:clamp(20px,3.5vw,32px)}
+.work{
+  display:block;text-decoration:none;color:inherit;
+  background:var(--card);
+  background-image:linear-gradient(#ffffff,#ffffff);
+  border-radius:var(--r);
+  overflow:hidden;
+  box-shadow:0 2px 12px rgba(0,0,0,.05);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.work:hover{transform:scale(1.012);box-shadow:0 12px 40px rgba(0,0,0,.11)}
+.work:active{transform:scale(.995)}
+.preview{
+  aspect-ratio:16/8.5;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.preview::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(90% 120% at 80% 0%,rgba(225,17,25,.16),transparent 55%);
+}
+.preview.noir{background:#050506}
+.preview.vang{background:#0a0a0c}
+.preview i{
+  font-style:normal;
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(34px,6.5vw,68px);
+  letter-spacing:.04em;
+  color:rgba(233,228,218,.85);
+  transform:scale(var(--z,1));
+  transition:transform .8s var(--ease);
+  position:relative;z-index:1;
+}
+.work:hover .preview i{--z:1.05}
+.work-meta{
+  padding:clamp(20px,3.2vw,30px) clamp(22px,3.5vw,34px) clamp(24px,3.5vw,34px);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;
+}
+.work-meta h3{
+  font-size:clamp(21px,3vw,27px);
+  font-weight:600;letter-spacing:-.02em;
+  margin-bottom:6px;
+}
+.work-meta p{
+  font-size:15px;color:var(--gray);max-width:46ch;
+}
+.open{
+  font-size:15px;font-weight:500;color:var(--blue);
+  white-space:nowrap;padding-top:4px;
+  transition:opacity .3s var(--ease);
+}
+.open::after{content:' ›';font-weight:400}
+.work:hover .open{opacity:.75}
+
+/* ── услуги ── */
+.svc-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:clamp(16px,2.5vw,24px);
+}
+.svc{
+  background:var(--card);
+  background-image:linear-gradient(#ffffff,#ffffff);
+  border-radius:var(--r);
+  padding:clamp(26px,4vw,36px);
+  box-shadow:0 2px 12px rgba(0,0,0,.05);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+  font-family:var(--font);
+  text-align:left;
+  border:none;
+  width:100%;
+  cursor:pointer;
+  align-self:start;
+  -webkit-tap-highlight-color:transparent;
+}
+.svc:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.09)}
+.svc:active{transform:scale(.99)}
+.svc-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  margin-bottom:18px;
+}
+.plus{
+  position:relative;width:22px;height:22px;flex:none;margin-top:11px;
+  transition:transform .5s var(--ease);
+}
+.plus::before,.plus::after{
+  content:'';position:absolute;top:50%;left:50%;
+  width:15px;height:2px;border-radius:2px;background:var(--gray);
+  transform:translate(-50%,-50%);
+  transition:transform .5s var(--ease),background .35s var(--ease);
+}
+.plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.svc.open .plus{transform:rotate(135deg)}
+.svc.open .plus::before,.svc.open .plus::after{background:var(--blue)}
+.more{
+  display:grid;grid-template-rows:0fr;
+  transition:grid-template-rows .6s var(--ease);
+}
+.svc.open .more{grid-template-rows:1fr}
+.more-in{overflow:hidden}
+.more-in p{
+  font-size:15px;color:var(--gray);
+  opacity:0;transform:translateY(8px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease);
+}
+.more-in p:first-child{padding-top:18px}
+.more-in p+p{margin-top:12px}
+.svc.open .more-in p{opacity:1;transform:none;transition-delay:.12s}
+.svc .ico{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,#0071e3,#4aa3f5);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:19px;font-weight:600;
+  flex:none;
+}
+.svc h4{font-size:19px;font-weight:600;letter-spacing:-.015em;margin-bottom:8px}
+.svc p{font-size:15px;color:var(--gray)}
+
+/* ── процесс/строка доверия ── */
+.strip{
+  text-align:center;
+  font-size:clamp(19px,3.2vw,30px);
+  font-weight:600;letter-spacing:-.025em;line-height:1.35;
+  max-width:26ch;margin:0 auto;
+}
+.strip span{color:var(--gray);font-weight:400}
+
+/* ── футер ── */
+.contact{
+  text-align:center;
+  padding:clamp(64px,10vw,120px) 0 calc(var(--safe-b) + 48px);
+}
+.contact h2{
+  font-size:clamp(30px,6vw,56px);
+  font-weight:700;letter-spacing:-.03em;line-height:1.06;
+  margin:0 auto clamp(14px,2.5vw,20px);
+  max-width:18ch;
+}
+.contact .sub{
+  font-size:clamp(16px,2.2vw,20px);color:var(--gray);
+  margin:0 auto clamp(26px,4vw,36px);max-width:34ch;
+}
+.foot{
+  margin-top:clamp(56px,9vw,88px);
+  padding-top:22px;
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:12px;color:var(--gray);
+}
+
+/* ── reveal: blur → чёткость, как в кейноутах ── */
+.rv{
+  opacity:0;
+  transform:translateY(26px);
+  filter:blur(10px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);
+}
+.rv.in{opacity:1;transform:none;filter:blur(0)}
+
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:6px}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none;filter:none}
+  html{scroll-behavior:auto}
+}
+
+/* защита от принудительной тёмной темы вьюверов */
+@media (prefers-color-scheme:dark){
+  html,body{
+    background:#f5f5f7!important;
+    background-image:linear-gradient(#f5f5f7,#f5f5f7)!important;
+    color:#1d1d1f!important;
+  }
+  .hero h1,.sec-head,.work-meta h3,.svc h4,.contact h2,.logo,.strip{color:#1d1d1f!important}
+  .sub,.gray,.work-meta p,.svc p,.foot,.sec-head span,.strip span{color:#6e6e73!important}
+  .work,.svc{background-image:linear-gradient(#ffffff,#ffffff)!important}
+  .nav{background:rgba(245,245,247,.72)!important}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#">XeDe</a>
+    <a class="tg-mini" href="https://t.me/KantikSan">Telegram</a>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <h1 class="rv">Сайты, которые продают вашу работу</h1>
+  <p class="sub rv">Лендинги и портфолио для фотографов, студий и брендов. Быстро открываются, красиво выглядят, работают на любом экране.</p>
+  <div class="actions rv">
+    <a class="pill solid" href="https://t.me/KantikSan">Обсудить проект</a>
+  </div>
+</header>
+
+<main>
+<section class="sec wrap" id="work">
+  <h2 class="sec-head rv">Работы. <span>Живые, кликабельные.</span></h2>
+  <div class="works">
+
+    <a class="work rv" href="https://kantik05032004-sketch.github.io" target="_blank" rel="noopener">
+      <div class="preview noir"><i>NOIR</i></div>
+      <div class="work-meta">
+        <div>
+          <h3>NOIR — модельное агентство</h3>
+          <p>Тёмная editorial-сцена, живые частицы, собственная съёмка. Собран мобильным в первую очередь.</p>
+        </div>
+        <span class="open">Открыть</span>
+      </div>
+    </a>
+
+    <a class="work rv" href="https://kantik05032004-sketch.github.io/vanguard/" target="_blank" rel="noopener">
+      <div class="preview vang"><i>VANGUARD</i></div>
+      <div class="work-meta">
+        <div>
+          <h3>Vanguard — лендинг</h3>
+          <p>Атмосферный одностраничник: дрейфующие огоньки, плотная типографика, отзывчивая сетка.</p>
+        </div>
+        <span class="open">Открыть</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2 class="sec-head rv">Что делаю</h2>
+  <div class="svc-grid">
+    <button class="svc rv" type="button" aria-expanded="false">
+      <div class="svc-head">
+        <div class="ico">01</div>
+        <span class="plus" aria-hidden="true"></span>
+      </div>
+      <h4>Лендинг</h4>
+      <p>Одна страница под конкретную задачу: съёмка, коллекция, релиз. Не по шаблону.</p>
+      <div class="more"><div class="more-in">
+        <p>Страница, у которой одна цель — чтобы человек написал вам или пришёл на съёмку. Всё лишнее убрано: сверху — кто вы и что предлагаете, дальше работы, отзывы, цена, кнопка связи.</p>
+        <p>Подходит для запуска коллекции, набора на курс, рекламы конкретной услуги. Собираю за 5–10 дней, вы участвуете на двух этапах: утверждаем структуру и утверждаем макет.</p>
+      </div></div>
+    </button>
+
+    <button class="svc rv" type="button" aria-expanded="false">
+      <div class="svc-head">
+        <div class="ico">02</div>
+        <span class="plus" aria-hidden="true"></span>
+      </div>
+      <h4>Сайт-портфолио</h4>
+      <p>Витрина для ваших работ. Фото открываются быстро и выглядят так, как задумано.</p>
+      <div class="more"><div class="more-in">
+        <p>Несколько страниц: главная, проекты, о вас, контакты. Каждая съёмка — отдельная галерея, которую можно открыть и пролистать.</p>
+        <p>Главное здесь — фото. Сжимаю их так, чтобы грузились за секунду и не теряли цвет. Сайт можно кинуть ссылкой клиенту или поставить в шапку профиля вместо мессенджера.</p>
+      </div></div>
+    </button>
+
+    <button class="svc rv" type="button" aria-expanded="false">
+      <div class="svc-head">
+        <div class="ico">03</div>
+        <span class="plus" aria-hidden="true"></span>
+      </div>
+      <h4>Доработка</h4>
+      <p>Сайт есть, но выглядит не так. Переберу вёрстку, типографику и мобильную версию.</p>
+      <div class="more"><div class="more-in">
+        <p>Сайт уже сделан — на Тильде, WordPress или руками — но разъезжается на телефоне, медленно грузится или просто выглядит дёшево.</p>
+        <p>Смотрю, что можно спасти, и говорю честно: где хватит правок, а где дешевле собрать заново. Если правок хватает — привожу в порядок шрифты, отступы, скорость и мобильный вид.</p>
+      </div></div>
+    </button>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <p class="strip rv">Каждый проект собирается вручную. <span>Без конструкторов, без чужих шаблонов — код пишется под вас.</span></p>
+</section>
+</main>
+
+<footer class="contact wrap">
+  <h2 class="rv">Расскажите о своём проекте</h2>
+  <p class="sub rv">Отвечаю в Telegram. Опишите задачу в двух словах — вернусь с идеями и сроками.</p>
+  <div class="actions rv">
+    <a class="pill solid" href="https://t.me/KantikSan">Написать @KantikSan</a>
+  </div>
+  <div class="foot rv">
+    <span>© XeDe, 2026</span>
+    <span>Нальчик</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* плавная прокрутка к работам без изменения адреса */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href');
+      if(id==='#')return;
+      var t=document.querySelector(id);
+      if(!t)return;
+      e.preventDefault();
+      var reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+      var top=t.getBoundingClientRect().top+window.pageYOffset-44;
+      if(reduced){window.scrollTo(0,top);return}
+      var start=window.pageYOffset,dist=top-start,t0=null,DUR=900;
+      requestAnimationFrame(function step(ts){
+        if(!t0)t0=ts;
+        var p=Math.min((ts-t0)/DUR,1);
+        var e2=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+        window.scrollTo(0,start+dist*e2);
+        if(p<1)requestAnimationFrame(step);
+      });
+    });
+  });
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+    })
+  },{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el,i){
+    el.style.transitionDelay=(i%3)*90+'ms';
+    io.observe(el);
+  });
+
+  /* аккордеон услуг */
+  var svcs=document.querySelectorAll('.svc');
+  svcs.forEach(function(s){
+    s.addEventListener('click',function(){
+      var was=s.classList.contains('open');
+      svcs.forEach(function(o){
+        o.classList.remove('open');
+        o.setAttribute('aria-expanded','false');
+      });
+      if(!was){
+        s.classList.add('open');
+        s.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
