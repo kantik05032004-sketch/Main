@@ -26,7 +26,9 @@
   --safe-t:env(safe-area-inset-top,0px);
   --safe-b:env(safe-area-inset-bottom,0px);
 }
-*{margin:0;padding:0;box-sizing:border-box}
+
+/* Добавлено min-width: 0 для фикса бага переполнения во flex/grid */
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 html,body{
   background:var(--bg);
@@ -40,6 +42,9 @@ body{
   line-height:1.55;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
+  /* Добавлены правила переноса слов, чтобы текст не вылазил за контейнер */
+  overflow-wrap:break-word;
+  word-wrap:break-word;
 }
 
 .wrap{max-width:1080px;margin:0 auto;padding:0 var(--pad)}
@@ -80,6 +85,7 @@ body{
   line-height:1.04;
   margin:0 auto clamp(18px,3vw,26px);
   max-width:15ch;
+  width:100%;
 }
 .hero .sub{
   font-size:clamp(17px,2.4vw,23px);
@@ -87,12 +93,15 @@ body{
   color:var(--gray);
   letter-spacing:-.01em;
   max-width:36ch;
+  width:100%;
   margin:0 auto clamp(28px,4.5vw,40px);
 }
 .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* Изменено с жесткого height на min-height и padding для мобильных */
 .pill{
-  display:inline-flex;align-items:center;justify-content:center;
-  height:48px;padding:0 26px;border-radius:100px;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  min-height:48px;padding:12px 26px;border-radius:100px;
   font-size:16px;font-weight:500;letter-spacing:-.01em;
   text-decoration:none;
   transition:transform .35s var(--ease),background .35s var(--ease),box-shadow .35s var(--ease);
@@ -154,7 +163,7 @@ body{
   margin-bottom:6px;
 }
 .work-meta p{
-  font-size:15px;color:var(--gray);max-width:46ch;
+  font-size:15px;color:var(--gray);max-width:46ch;width:100%;
 }
 .open{
   font-size:15px;font-weight:500;color:var(--blue);
@@ -184,6 +193,8 @@ body{
   cursor:pointer;
   align-self:start;
   -webkit-tap-highlight-color:transparent;
+  /* Принудительный перенос текста для кнопок */
+  white-space:normal;
 }
 .svc:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.09)}
 .svc:active{transform:scale(.99)}
@@ -233,7 +244,7 @@ body{
   text-align:center;
   font-size:clamp(19px,3.2vw,30px);
   font-weight:600;letter-spacing:-.025em;line-height:1.35;
-  max-width:26ch;margin:0 auto;
+  max-width:26ch;margin:0 auto;width:100%;
 }
 .strip span{color:var(--gray);font-weight:400}
 
@@ -246,11 +257,11 @@ body{
   font-size:clamp(30px,6vw,56px);
   font-weight:700;letter-spacing:-.03em;line-height:1.06;
   margin:0 auto clamp(14px,2.5vw,20px);
-  max-width:18ch;
+  max-width:18ch;width:100%;
 }
 .contact .sub{
   font-size:clamp(16px,2.2vw,20px);color:var(--gray);
-  margin:0 auto clamp(26px,4vw,36px);max-width:34ch;
+  margin:0 auto clamp(26px,4vw,36px);max-width:34ch;width:100%;
 }
 .foot{
   margin-top:clamp(56px,9vw,88px);
